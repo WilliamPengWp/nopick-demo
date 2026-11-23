@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120" fill="none">
+  <!-- Squircle App Emblem -->
+  <g transform="translate(0, 0)">
+    <rect x="6" y="6" width="108" height="108" rx="26" fill="#064E3B"/>
+    <rect x="7.5" y="7.5" width="105" height="105" rx="24.5" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+    <path d="M15 33 H33 L57 60 L33 87 H15 L39 60 Z" fill="#34D399"/>
+    <path d="M36 24.5 L81.5 47.2 V72.8 L36 95.5 L68 60 Z" fill="#FFFFFF"/>
+    <rect x="85.5" y="47.2" width="5.2" height="25.6" rx="2" fill="#C8F542"/>
+    <path d="M94.5 47.2 H95.5 A12.8 12.8 0 0 1 95.5 72.8 H94.5 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Bilingual Lockup: 不剪球™ + Custom Vector NOPICK -->
+  <text x="132" y="66" fill="#064E3B" font-family="'PingFang TC', 'Noto Sans TC', -apple-system, sans-serif" font-size="46" font-weight="800" letter-spacing="1.5">不剪球</text>
+  <text x="278" y="42" fill="#059669" font-family="'Outfit', -apple-system, sans-serif" font-size="16" font-weight="800" letter-spacing="0.5">TM</text>
+
+  <!-- Custom Geometric Vector Wordmark NOPICK -->
+  <g transform="translate(134, 79) scale(0.42)" fill="#064E3B">
+    <path d="M0 60 V0 H11.5 L34.5 38.5 V0 H46 V60 H34.5 L11.5 21.5 V60 Z"/>
+    <path fill-rule="evenodd" d="M86 -1 A31 31 0 1 1 86 61 A31 31 0 1 1 86 -1 Z M86 11.5 A18.5 18.5 0 1 0 86 48.5 A18.5 18.5 0 1 0 86 11.5 Z"/>
+    <path fill-rule="evenodd" d="M129 60 V0 H154 C167.5 0 176 8.2 176 20.5 C176 32.8 167.5 41 154 41 H141.5 V60 Z M141.5 11.5 V29.5 H153 C159.5 29.5 163.5 26 163.5 20.5 C163.5 15 159.5 11.5 153 11.5 Z"/>
+    <path d="M188 0 H200.5 V60 H188 Z"/>
+    <path d="M267 11.5 L256.8 18.8 A18.5 18.5 0 1 0 256.8 41.2 L267 48.5 A31 31 0 1 1 267 11.5 Z"/>
+    <path d="M278 0 H290.5 V60 H278 Z M294 29 L313 0 H327.5 L306.5 29.5 L329 60 H314 L294 31.5 Z"/>
+  </g>
+  <text x="284" y="102" fill="#64748B" font-family="'Outfit', 'PingFang TC', sans-serif" font-size="16" font-weight="700" letter-spacing="1.8">.TW · AI BADMINTON STUDIO</text>
+</svg>

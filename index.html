@@ -4,36 +4,41 @@
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F6F8F7" />
-  <meta name="description" content="只留殺球，TM 不撿球。自動剪掉羽球撿球空白、AI 自動對齊比分，一鍵下載 1080p60 轉播計分板影片。" />
+  <meta name="theme-color" content="#064E3B" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <meta name="description" content="只留殺球，TM 不剪球。場上不撿球、回家不剪球——AI 自動剪掉羽球死球空白、自動對齊比分，一鍵下載 1080p60 轉播計分板影片。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="不撿球™ NoPick.tw — 羽球自動剪輯 ＋ 轉播計分板" />
-  <meta property="og:description" content="只留殺球，不留撿球！點一下改分、全場自動重算，直接下載 1080p60 轉播計分板 MP4。" />
-  <meta property="og:image" content="https://williampengwp.github.io/nopick-demo/assets/ui/step2_auto_score.jpg" />
+  <meta property="og:title" content="不剪球™ NoPick.tw — 羽球 AI 自動剪輯 ＋ 轉播計分板" />
+  <meta property="og:description" content="只留殺球，TM 不剪球！場上不撿球、回家不剪球，點一下改分全場自動重算，直接下載 1080p60 轉播計分板 MP4。" />
+  <meta property="og:image" content="https://williampengwp.github.io/nopick-demo/assets/brand/brand_showcase_kinetic_wing.jpg" />
   <meta property="og:url" content="https://williampengwp.github.io/nopick-demo/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <title>不撿球™ NoPick.tw — 羽球自動剪輯 ＋ 轉播計分板</title>
+  <title>不剪球™ NoPick.tw — 羽球 AI 自動剪輯 ＋ 轉播計分板</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-page: #F5F8F7;
       --bg-card: #FFFFFF;
-      --bg-subtle: #F1F5F4;
-      --border-soft: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.15);
-      --text-primary: #0F172A;
-      --text-secondary: #64748B;
-      --court-green: #059669;
-      --court-green-hover: #047857;
-      --court-green-soft: #ECFDF5;
+      --bg-subtle: #EEF3F1;
+      --border-soft: rgba(6, 78, 59, 0.10);
+      --border-strong: rgba(6, 78, 59, 0.18);
+      --text-primary: #0B1210;
+      --text-secondary: #52655E;
+      --court-green: #064E3B;
+      --court-green-hover: #04392B;
+      --court-green-soft: #E8F5F0;
+      --emerald-vivid: #059669;
+      --emerald-mint: #34D399;
+      --hawkeye-volt: #C8F542;
+      --obsidian: #0B1210;
       --team-blue: #0284C7;
       --team-blue-soft: #E0F2FE;
       --amber: #D97706;
       --amber-soft: #FEF3C7;
-      --shadow-card: 0 10px 28px -10px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03);
-      --shadow-float: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+      --shadow-card: 0 10px 28px -10px rgba(6, 78, 59, 0.08), 0 2px 6px rgba(11, 18, 16, 0.03);
+      --shadow-float: 0 18px 40px -12px rgba(6, 78, 59, 0.16);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -73,42 +78,63 @@
       justify-content: space-between;
       gap: 12px;
       padding: 10px 20px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-soft);
     }
 
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
+    }
+
+    .brand-mark-svg {
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(6, 78, 59, 0.22));
     }
 
     .brand-title-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: nowrap;
     }
 
     .brand-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      color: var(--court-green);
       white-space: nowrap;
+      line-height: 1.1;
+      display: inline-flex;
+      align-items: flex-start;
     }
 
-    .tm-tag {
+    .brand-sup-tm {
       font-family: "Outfit", sans-serif;
       font-size: 10px;
       font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: var(--court-green);
-      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      color: var(--emerald-vivid);
+      margin-left: 1px;
+      margin-top: 1px;
+    }
+
+    .brand-domain-tag {
+      font-family: "Outfit", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--court-green-soft);
+      color: var(--court-green);
+      border: 1px solid rgba(6, 78, 59, 0.14);
+      white-space: nowrap;
     }
 
     .preview-pill-btn {
@@ -525,14 +551,19 @@
       z-index: 10;
       display: none;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.82);
+      gap: 7px;
+      padding: 5px 11px 5px 8px;
+      border-radius: 10px;
+      background: rgba(11, 18, 16, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #F8FAFC;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
+      letter-spacing: 0.02em;
       pointer-events: none;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
     }
 
     /* Visual Controls Under Video */
@@ -1126,6 +1157,8 @@
     }
 
     .google-input {
+      min-width: 0;
+      width: 100%;
       height: 44px;
       padding: 0 14px;
       border-radius: 12px;
@@ -1146,6 +1179,8 @@
       color: #1E293B;
       font-size: 15px;
       font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1229,21 +1264,22 @@
   <div class="auth-gate-backdrop" id="authGateOverlay">
     <div class="auth-gate-card" onclick="event.stopPropagation()">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <svg width="42" height="42" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="108" height="108" rx="28" fill="#059669"/>
-            <polygon points="34,30 46,24 56,64 46,72" fill="#FFFFFF"/>
-            <polygon points="50,21 63,20 62,56 54,64" fill="#FFFFFF"/>
-            <polygon points="67,22 79,27 69,48 64,53" fill="#FFFFFF"/>
-            <path d="M46 85 H74 V90 C74 98 67.7 104 60 104 C52.3 104 46 98 46 90 Z" fill="#FFFFFF"/>
-            <line x1="26" y1="90" x2="94" y2="24" stroke="#FEF08A" stroke-width="5" stroke-linecap="round"/>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <svg class="brand-mark-svg" width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="4" width="112" height="112" rx="28" fill="#064E3B"/>
+            <rect x="5.5" y="5.5" width="109" height="109" rx="26.5" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+            <path d="M13 32 H31.5 L56.5 60 L31.5 88 H13 L38 60 Z" fill="#34D399"/>
+            <path d="M35 23 L82 46.8 V73.2 L35 97 L68 60 Z" fill="#FFFFFF"/>
+            <rect x="86" y="46.8" width="5.5" height="26.4" rx="2" fill="#C8F542"/>
+            <path d="M95.5 46.8 H96.5 A13.2 13.2 0 0 1 96.5 73.2 H95.5 Z" fill="#FFFFFF"/>
           </svg>
           <div>
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <h2 style="font-size:21px; font-weight:800;">不撿球™ NoPick.tw</h2>
+            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+              <h2 style="font-size:21px; font-weight:800; color:var(--court-green); letter-spacing:0.01em;">不剪球<sup style="font-family:'Outfit',sans-serif; font-size:10px; color:var(--emerald-vivid); margin-left:1px;">TM</sup></h2>
+              <span class="brand-domain-tag">NOPICK.TW</span>
               <span class="pill pill-emerald">正式版 V1</span>
             </div>
-            <div style="font-size:13px; color:var(--text-secondary);">AI 自動剪除羽球撿球空白 ＋ 職業級雙打轉播計分板合成</div>
+            <div style="font-size:13px; color:var(--text-secondary);">場上不撿球、回家不剪球 · AI 自動去死球 ＋ 職業級雙打轉播計分板</div>
           </div>
         </div>
         <span class="pill pill-amber num" id="gateQuotaSummaryPill">🇹🇼 每日 00:00 重置 · 免費開放 100 名</span>
@@ -1347,20 +1383,17 @@
   <!-- Clean Bright Frosted Topbar -->
   <header class="topbar">
     <div class="brand-lockup">
-      <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="6" y="6" width="108" height="108" rx="28" fill="#059669"/>
-        <polygon points="34,30 46,24 56,64 46,72" fill="#FFFFFF"/>
-        <polygon points="50,21 63,20 62,56 54,64" fill="#FFFFFF"/>
-        <polygon points="67,22 79,27 69,48 64,53" fill="#FFFFFF"/>
-        <polygon points="64,60 86,36 74,74 58,74" fill="#D1FAE5"/>
-        <rect x="46" y="77" width="28" height="5" rx="2.5" fill="#A7F3D0"/>
-        <path d="M46 85 H74 V90 C74 98 67.7 104 60 104 C52.3 104 46 98 46 90 Z" fill="#FFFFFF"/>
-        <line x1="24" y1="92" x2="96" y2="22" stroke="#059669" stroke-width="7"/>
-        <line x1="26" y1="90" x2="94" y2="24" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+      <svg class="brand-mark-svg" width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="4" y="4" width="112" height="112" rx="28" fill="#064E3B"/>
+        <rect x="5.5" y="5.5" width="109" height="109" rx="26.5" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+        <path d="M13 32 H31.5 L56.5 60 L31.5 88 H13 L38 60 Z" fill="#34D399"/>
+        <path d="M35 23 L82 46.8 V73.2 L35 97 L68 60 Z" fill="#FFFFFF"/>
+        <rect x="86" y="46.8" width="5.5" height="26.4" rx="2" fill="#C8F542"/>
+        <path d="M95.5 46.8 H96.5 A13.2 13.2 0 0 1 96.5 73.2 H95.5 Z" fill="#FFFFFF"/>
       </svg>
       <div class="brand-title-wrap">
-        <h1 class="brand-title">不撿球</h1>
-        <span class="tm-tag">TM</span>
+        <h1 class="brand-title">不剪球<span class="brand-sup-tm">TM</span></h1>
+        <span class="brand-domain-tag">NOPICK.TW</span>
         <button class="preview-pill-btn" onclick="openPreviewInfoModal()" title="查看正式版功能與架構說明">
           🟢 正式版 V1
         </button>
@@ -1552,8 +1585,15 @@
 
           <!-- Optional Watermark Preview -->
           <div class="live-watermark-badge" id="liveWatermarkOverlay">
-            <span style="width:8px; height:8px; border-radius:2px; background:#34D399;"></span>
-            <span>不撿球™ NOPICK.TW · 免費版</span>
+            <svg width="18" height="18" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="4" width="112" height="112" rx="26" fill="#064E3B"/>
+              <path d="M13 32 H31.5 L56.5 60 L31.5 88 H13 L38 60 Z" fill="#34D399"/>
+              <path d="M35 23 L82 46.8 V73.2 L35 97 L68 60 Z" fill="#FFFFFF"/>
+              <rect x="86" y="46.8" width="5.5" height="26.4" rx="2" fill="#C8F542"/>
+              <path d="M95.5 46.8 H96.5 A13.2 13.2 0 0 1 96.5 73.2 H95.5 Z" fill="#FFFFFF"/>
+            </svg>
+            <span>不剪球™</span>
+            <span class="num" style="color:#A7F3D0; font-weight:700;">NOPICK.TW · 免費版</span>
           </div>
         </div>
 
@@ -1679,7 +1719,7 @@
     <footer class="site-footer" id="siteFooter">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
         <div style="font-weight:700; color:var(--text-primary);">
-          🏸 不撿球™ NOPICK.TW — 羽球 AI 自動剪輯與轉播計分板服務
+          🏸 不剪球™ NOPICK.TW — 羽球 AI 自動剪輯與轉播計分板服務
         </div>
         <div>
           📩 客服聯絡信箱：<a class="js-support-email-link" href="mailto:support@nopick.tw" style="color:var(--court-green); font-weight:700;">support@nopick.tw</a>（週一至週五 10:00–18:00）
@@ -1704,7 +1744,7 @@
   <div class="modal-backdrop" id="previewInfoModal" onclick="closePreviewInfoModal()">
     <div class="modal-card" style="max-width: 720px;" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3 style="font-size:18px; font-weight:800;">🟢 不撿球™ 正式版 V1 系統架構說明</h3>
+        <h3 style="font-size:18px; font-weight:800;">🟢 不剪球™ 正式版 V1 系統架構說明</h3>
         <button class="btn btn-sm" onclick="closePreviewInfoModal()">✕ 關閉</button>
       </div>
       <div class="preview-explain-grid">
@@ -1760,7 +1800,7 @@
           <div style="font-weight:800; color:var(--court-green);">4. 瀏覽器硬體加速相容性與客服聯絡方式</div>
           <div style="color:var(--text-secondary);">
             建議使用支援 WebCodecs 硬體加速之現代瀏覽器（Chrome 94+、Edge 94+、Safari 16.4+）以獲得最佳 1080p60 匯出速度。請優先使用每日免費額度（720p30）測試您的裝置相容性。<br/>
-            • <strong>營運主體</strong>：不撿球™ NoPick.tw 獨立開發者團隊<br/>
+            • <strong>營運主體</strong>：不剪球™ NoPick.tw 獨立開發者團隊<br/>
             • <strong>客服聯絡信箱</strong>：<a class="js-support-email-link" href="mailto:support@nopick.tw" style="color:var(--court-green); font-weight:700;">support@nopick.tw</a><br/>
             • <strong>客服服務時間</strong>：週一至週五 10:00–18:00（例假日除外，信件將於 24 小時內回覆）
           </div>
@@ -4355,7 +4395,7 @@
       { img: "assets/microfilm/microfilm_scene3.png", cap: "300km/h 壓線重殺" },
       { img: "assets/microfilm/microfilm_scene4.png", cap: "自動剪除 4 分鐘撿球空白" },
       { img: "assets/microfilm/microfilm_scene5.png", cap: "每一拍好球都被看見" },
-      { img: "assets/microfilm/microfilm_scene6.png", cap: "不撿球™ — 把臨打變巡迴賽" }
+      { img: "assets/microfilm/microfilm_scene6.png", cap: "不剪球™ — 把臨打變巡迴賽" }
     ];
 
     function openMicrofilmModal() {
@@ -5006,29 +5046,79 @@
       ctx.fillText(String(farPts), x0 + cardW - scoreColW / 2, r2Y + rowH / 2);
 
       if (includeWatermark) {
-        const wmW = Math.round(440 * scale);
-        const wmH = Math.round(56 * scale);
-        const wmX = W - wmW - Math.round(40 * scale);
-        const wmY = H - wmH - Math.round(34 * scale);
+        const fontMain = `800 ${Math.round(20 * scale)}px "Outfit", "Noto Sans TC", sans-serif`;
+        const fontSub = `700 ${Math.round(17 * scale)}px "Outfit", "Noto Sans TC", sans-serif`;
+        ctx.font = fontMain;
+        const zhW = ctx.measureText("不剪球™").width;
+        ctx.font = fontSub;
+        const subW = ctx.measureText("NOPICK.TW · 免費版").width;
 
-        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        const wmH = Math.round(54 * scale);
+        const wmW = Math.round(56 * scale + zhW + 10 * scale + subW + 18 * scale);
+        const wmX = W - wmW - Math.round(36 * scale);
+        const wmY = H - wmH - Math.round(32 * scale);
+
+        ctx.fillStyle = "rgba(11, 18, 16, 0.88)";
         ctx.beginPath();
         ctx.roundRect(wmX, wmY, wmW, wmH, 12 * scale);
         ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.lineWidth = Math.max(1, 1.2 * scale);
+        ctx.stroke();
 
-        ctx.fillStyle = "#10B981";
+        // Tour Emerald (#064E3B) Kinetic Wing squircle emblem
+        const bx = wmX + 11 * scale;
+        const by = wmY + 10 * scale;
+        const bs = 34 * scale;
+        const u = bs / 120;
+        ctx.fillStyle = "#064E3B";
         ctx.beginPath();
-        ctx.roundRect(wmX + 14 * scale, wmY + 12 * scale, 32 * scale, 32 * scale, 7 * scale);
+        ctx.roundRect(bx, by, bs, bs, 8 * scale);
         ctx.fill();
+
+        ctx.fillStyle = "#34D399";
+        ctx.beginPath();
+        ctx.moveTo(bx + 13 * u, by + 32 * u);
+        ctx.lineTo(bx + 31.5 * u, by + 32 * u);
+        ctx.lineTo(bx + 56.5 * u, by + 60 * u);
+        ctx.lineTo(bx + 31.5 * u, by + 88 * u);
+        ctx.lineTo(bx + 13 * u, by + 88 * u);
+        ctx.lineTo(bx + 38 * u, by + 60 * u);
+        ctx.closePath();
+        ctx.fill();
+
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = `900 ${Math.round(15 * scale)}px "Outfit", sans-serif`;
-        ctx.textAlign = "center";
-        ctx.fillText("TM", wmX + 30 * scale, wmY + 28 * scale);
+        ctx.beginPath();
+        ctx.moveTo(bx + 35 * u, by + 23 * u);
+        ctx.lineTo(bx + 82 * u, by + 46.8 * u);
+        ctx.lineTo(bx + 82 * u, by + 73.2 * u);
+        ctx.lineTo(bx + 35 * u, by + 97 * u);
+        ctx.lineTo(bx + 68 * u, by + 60 * u);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#C8F542";
+        ctx.beginPath();
+        ctx.roundRect(bx + 86 * u, by + 46.8 * u, 5.5 * u, 26.4 * u, 2 * u);
+        ctx.fill();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.moveTo(bx + 95.5 * u, by + 46.8 * u);
+        ctx.arc(bx + 96.5 * u, by + 60 * u, 13.2 * u, -Math.PI / 2, Math.PI / 2, false);
+        ctx.lineTo(bx + 95.5 * u, by + 73.2 * u);
+        ctx.closePath();
+        ctx.fill();
 
         ctx.fillStyle = "#F8FAFC";
-        ctx.font = `700 ${Math.round(20 * scale)}px "Outfit", "Noto Sans TC", sans-serif`;
+        ctx.font = fontMain;
         ctx.textAlign = "left";
-        ctx.fillText("不撿球™ NOPICK.TW · 免費版", wmX + 58 * scale, wmY + wmH / 2);
+        ctx.textBaseline = "middle";
+        ctx.fillText("不剪球™", wmX + 55 * scale, wmY + wmH / 2);
+
+        ctx.fillStyle = "#A7F3D0";
+        ctx.font = fontSub;
+        ctx.fillText("NOPICK.TW · 免費版", wmX + 55 * scale + zhW + 10 * scale, wmY + wmH / 2);
       }
 
       ctx.restore();

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" fill="none">
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="#064E3B"/>
+  <rect x="5.5" y="5.5" width="109" height="109" rx="26.5" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <!-- Trailing Fast-Forward Wing -->
+  <path d="M13 32 H31.5 L56.5 60 L31.5 88 H13 L38 60 Z" fill="#34D399"/>
+  <!-- Leading Shuttlecock Skirt -->
+  <path d="M35 23 L82 46.8 V73.2 L35 97 L68 60 Z" fill="#FFFFFF"/>
+  <!-- Hawk-Eye Volt Collar -->
+  <rect x="86" y="46.8" width="5.5" height="26.4" rx="2" fill="#C8F542"/>
+  <!-- Cork Hemisphere Nose -->
+  <path d="M95.5 46.8 H96.5 A13.2 13.2 0 0 1 96.5 73.2 H95.5 Z" fill="#FFFFFF"/>
+</svg>

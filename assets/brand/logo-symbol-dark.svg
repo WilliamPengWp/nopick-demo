@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" fill="none">
+  <!-- Trailing Fast-Forward Wing (Emerald Mint) -->
+  <path d="M11 31 H30.1 L56 60 L30.1 89 H11 L36.9 60 Z" fill="#34D399"/>
+  <!-- Leading Shuttlecock Skirt (Chalk White) -->
+  <path d="M33 22 L81.5 46.5 V73.5 L33 98 L67 60 Z" fill="#FFFFFF"/>
+  <!-- Hawk-Eye Volt Collar -->
+  <rect x="85.5" y="46.5" width="5.5" height="27" rx="2" fill="#C8F542"/>
+  <!-- Cork Hemisphere Nose (Chalk White) -->
+  <path d="M95 46.5 H95.5 A13.5 13.5 0 0 1 95.5 73.5 H95 Z" fill="#FFFFFF"/>
+</svg>
