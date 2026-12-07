@@ -1,0 +1,56 @@
+name: Publish Public NoPick Android APK Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "downloads/nopick-badminton-v1.0.0.apk"
+      - ".github/workflows/publish-apk-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish GitHub Release v1.0.0-android
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK="downloads/nopick-badminton-v1.0.0.apk"
+          SHA=$(sha256sum "$APK" | awk '{print $1}')
+          cat << EOF > /tmp/release-notes.md
+          ## 不剪球™ (\`NOPICK.TW\`) Android 單機離線版 V1.0.0
+
+          專為台灣羽球館 **1F 底線正拍／斜角貼牆腳架** 打造的 **100% 離線、零上傳、免登入、免重編碼無損秒出片** Android 原生 App。
+
+          ### ✨ V1 核心亮點
+          - **100% 端側離線・零網路權限**：APK 封裝層級徹底移除 \`INTERNET\` 與 \`ACCESS_NETWORK_STATE\` 權限，零上傳等待、零流量消耗、地下室無訊號球館照常秒剪。
+          - **48kHz 雙二階 RBJ 拍線波峰聲紋引擎**：\`2.5ms\` 步進掃描 \`2.5–7.8kHz\` 拍線擊球瞬態（波峰因數 κ ≥ 3.3、因果起音陡度過濾），精準免疫 PVC 球鞋摩擦聲與球館殘響。
+          - **斜角透視深度錐 × 33 點多人骨架防鄰場引擎**：內建 \`pose_landmarker_lite.task\` (FP16) 與 2D 透視平面擬合，免手動拉框即可鎖定前景本場 4 名球員，自動剔除隔壁場擊球與賽前半場熱身拉球。
+          - **自然球賽節奏與無損封包直切 (\`MediaMuxer\`)**：每拍自動保留發球前 \`0.70s\`、落地後 \`1.00s\`，自動橋接 \`2.20s–3.80s\` 高遠球滯空；零重編碼保留原始 1080p/4K 60fps 畫質，直存系統相簿 \`Movies/NoPick/\`。
+          - **一鍵背景執行 (\`ForegroundService\`)**：選完影片即可鎖定螢幕或切回 LINE，剪輯完成自動推播通知；完成頁底部附帶純數值診斷 \`.json\` 匯出連結（約 20KB，不含任何影像畫面）。
+
+          ### 📲 Android 手機一鍵下載與安裝方式
+          1. 點擊下方 **Assets** 中的 **\`nopick-badminton-v1.0.0.apk\`** 下載安裝檔（\`41 MB\`，支援 Android 10+ 手機）。
+          2. 開啟下載完成的 APK，若系統提示「允許安裝未知應用程式」請點選允許；若跳出 Google Play Protect 提示，點選 **「更多詳細資料 → 仍要安裝」**（V1 為官方獨立金鑰簽章直發版）。
+          3. 打開 **不剪球** App → 點擊「選取球賽影片」，即可全自動剪除撿球空白並存入相簿！
+
+          ### 🔐 檔案校驗 (SHA-256)
+          - \`nopick-badminton-v1.0.0.apk\`: \`$SHA\`
+          EOF
+          if gh release view v1.0.0-android >/dev/null 2>&1; then
+            gh release upload v1.0.0-android "$APK" --clobber
+            gh release edit v1.0.0-android --notes-file /tmp/release-notes.md
+          else
+            gh release create v1.0.0-android "$APK" \
+              --title "不剪球™ Android V1.0.0 — 100% 離線零死球無損快剪 APK" \
+              --notes-file /tmp/release-notes.md
+          fi
